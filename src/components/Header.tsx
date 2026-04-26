@@ -12,11 +12,13 @@ import ToggleBtn from "./ToggleBtn";
 import { HiOutlineChevronDown } from "react-icons/hi";
 import { useNavigate } from "react-router-dom";
 import { GoScreenFull } from "react-icons/go";
-import { MdZoomInMap } from "react-icons/md";
+import { MdZoomInMap, MdBackup } from "react-icons/md";
+import ExportImport from "./ExportImport";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isWorkspaceMenu, setWorkspaceMenu] = useState(false);
+  const [isExportImportOpen, setIsExportImportOpen] = useState(false);
   const data: AppState = useSelector(appData);
   const { active, profile } = data;
   const currentTheme = localStorage.getItem("theme")!;
@@ -115,6 +117,13 @@ export default function Header() {
               >
                 {isFullscreen ? <MdZoomInMap /> : <GoScreenFull />}
               </button>
+              <button
+                onClick={() => setIsExportImportOpen(true)}
+                className="font-bold text-primary text-xl"
+                title="导出/导入看板数据"
+              >
+                <MdBackup />
+              </button>
               <ToggleBtn
                 updateThemehandler={updateThemehandler}
                 theme={theme}
@@ -154,6 +163,15 @@ export default function Header() {
         }}
       >
         <AddTask handleClose={() => setIsOpen(false)} />
+      </Modal>
+
+      <Modal
+        open={isExportImportOpen}
+        handleClose={() => {
+          setIsExportImportOpen(false);
+        }}
+      >
+        <ExportImport handleClose={() => setIsExportImportOpen(false)} />
       </Modal>
     </div>
   );

@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { IBoard, IColumn, ISubTask, ITask } from "types";
+import { AppState, IBoard, IColumn, ISubTask, ITask } from "types";
 import { loadState } from "utilis";
 import type { RootState } from "./store";
 
@@ -169,6 +169,15 @@ const boardSlice = createSlice({
         (item: IBoard) => item.id === state.active.id
       );
     },
+    importData: (state, action) => {
+      const newState: AppState = action.payload;
+      return {
+        ...state,
+        board: newState.board,
+        active: newState.active,
+        profile: newState.profile,
+      };
+    },
   },
 });
 
@@ -184,6 +193,7 @@ export const {
   addWorkspace,
   deleteColumn,
   editColumnName,
+  importData,
 } = boardSlice.actions;
 export const appData = (state: RootState) => state.boarddata;
 export default boardSlice.reducer;
